@@ -1,0 +1,21 @@
+esphome:
+  name: wtn50x5_demo
+
+external_components:
+  - source:
+      type: local
+      path: ./wtn50x5/components
+    components: [wtn50x5]
+
+wtn50x5:
+  id: voice
+  data_pin: GPIO2
+
+on_boot:
+  then:
+    - wtn50x5.set_volume:
+        id: voice
+        level: 8
+    - wtn50x5.play:
+        id: voice
+        address: 0x00
